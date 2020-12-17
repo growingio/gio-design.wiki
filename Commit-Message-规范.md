@@ -6,7 +6,7 @@ gio-design 仓库已内置依赖 commitizen, cz-lerna-changelog，不需要再�
 
 commit 方式为：yarn commit，然后根据命令行提示填写 commit message；
 
-相较于cz-conventional-changelog，lerna 专用cz-lerna-changelog多了一个选择影响子包的选项 affects，也会在选择后显示在commit message中；
+相较于 cz-conventional-changelog，lerna 专用 cz-lerna-changelog 多了一个选择影响子包的选项 affects，也会在选择后显示在 commit message 中；
 
 ## 1 Commit Message 的作用
 
@@ -141,13 +141,13 @@ Commitizen 是一个撰写合格 Commit Message 的工具。
 
 安装命令如下：
 
-```
+```bash
 $ npm install -g commitizen
 ```
 
 然后，在项目目录里，运行下面的命令，使其支持规范的 Commit Message 格式：
 
-```
+```bash
 $ commitizen init cz-conventional-changelog --save --save-exact
 ```
 
@@ -159,19 +159,19 @@ commitlint 帮助您的团队遵守提交约定。
 
 安装：
 
-```
-npm install -g @commitlint/cli @commitlint/config-conventional
+```bash
+$ npm install -g @commitlint/cli @commitlint/config-conventional
 ```
 
 配置：
 
-```
-echo "module.exports = {extends: ['@commitlint/config-conventional']}" > commitlint.config.js
+```bash
+$ echo "module.exports = {extends: ['@commitlint/config-conventional']}" > commitlint.config.js
 ```
 
-接着，把这个脚本加入 Git 的 hook。下面是在package.json里面使用 husky，把这个脚本加为commit-msg时运行。
+接着，把这个脚本加入 Git 的 hook。下面是在package.json里面使用 husky，把这个脚本加为 commit-msg 时运行。
 
-```
+```json
 {
   "husky": {
     "hooks": {
