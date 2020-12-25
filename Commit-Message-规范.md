@@ -88,7 +88,7 @@ Footer 部分只用于两种情况。
 
 （1）不兼容变动
 
-如果当前代码与上一个版本不兼容，则 Footer 部分以BREAKING CHANGE开头，后面是对变动的描述、以及变动理由和迁移方法。
+如果当前代码与上一个版本不兼容，则 Footer 部分以 `BREAKING CHANGE` 开头，后面是对变动的描述、以及变动理由和迁移方法。
 
 ```
 BREAKING CHANGE: isolate scope bindings definition has changed.
