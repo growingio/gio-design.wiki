@@ -2,15 +2,19 @@ Git 每次提交代码，都要写 Commit Message（提交说明），否则就�
 
 ## TL;DR
 
-gio-design 仓库已内置依赖 commitizen, cz-lerna-changelog，不需要再自己执行全局安装；
+gio-design 仓库已内置依赖 `commitizen`, `cz-conventional-changelog`，不需要再自己执行全局安装。
 
-commit 方式为：yarn commit，然后根据命令行提示填写 commit message；
+commit 方式为：
 
-相较于 cz-conventional-changelog，lerna 专用 cz-lerna-changelog 多了一个选择影响子包的选项 affects，也会在选择后显示在 commit message 中；
+```bash
+$ git cz
+```
+
+然后根据命令行提示填写 commit message。
 
 ## 1 Commit Message 的作用
 
-格式化的 Commit Message，有几个好处。
+格式化的 Commit Message，有几个好处：
 
 * 提供更多的历史信息，方便快速浏览。
 * 可以过滤某些 commit（比如文档改动），便于快速查找信息。
@@ -151,11 +155,11 @@ $ npm install -g commitizen
 $ commitizen init cz-conventional-changelog --save --save-exact
 ```
 
-以后，凡是用到git commit命令，一律改为使用git cz。这时，就会出现选项，用来生成符合格式的 Commit Message。
+以后，凡是用到 `git commit` 命令，一律改为使用 `git cz`。这时，就会出现选项，用来生成符合格式的 Commit Message。
 
 ### 3.2 commitlint
 
-commitlint 帮助您的团队遵守提交约定。
+`commitlint` 帮助您的团队遵守提交约定。
 
 安装：
 
@@ -169,7 +173,7 @@ $ npm install -g @commitlint/cli @commitlint/config-conventional
 $ echo "module.exports = {extends: ['@commitlint/config-conventional']}" > commitlint.config.js
 ```
 
-接着，把这个脚本加入 Git 的 hook。下面是在package.json里面使用 husky，把这个脚本加为 commit-msg 时运行。
+接着，把这个脚本加入 git 的 `hooks` 里。下面是在 `package.json` 里面使用 `husky`，把这个脚本加为 `commit-msg` 时运行。
 
 ```json
 {
@@ -181,7 +185,7 @@ $ echo "module.exports = {extends: ['@commitlint/config-conventional']}" > commi
 }
 ```
 
-然后，每次git commit的时候，这个脚本就会自动检查 Commit Message 是否合格。如果不合格，就会报错。
+然后，每次 `git commit` 的时候，这个脚本就会自动检查 Commit Message 是否合格。如果不合格，就会报错。
 
 ## 4 参考
 
