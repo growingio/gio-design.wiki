@@ -126,3 +126,7 @@ Delay.args = {
   delay: 1000,
 };
 ```
+
+## 参考
+
+[docs(loading): add stories and document for loading component](https://github.com/growingio/gio-design/pull/681)
