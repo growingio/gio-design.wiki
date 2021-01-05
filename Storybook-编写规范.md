@@ -28,7 +28,7 @@ loading
 
 ### 标题和子标题
 
-`标题`直接是组件的英文名称和中文名称，用 `Markdown` 的一级标题语法，`子标题`使用 `Storybook` 的 `Subtitle` 组件。
+`标题` 直接是组件的英文名称和中文名称，用 `Markdown` 的一级标题语法，`子标题` 使用 `Storybook` 的 `Subtitle` 组件。
 
 示例：
 
@@ -82,3 +82,47 @@ loading
 ## Stories 故事集
 
 每个组件都有一个默认的 `Story`，使用 `Props` 的默认值，然后可通过 `Storybook` 的 `Controls` 来修改 `Props` 值，来查看各种样式。
+
+### 默认故事
+
+示例：
+
+```typescript
+const Template: Story<LoadingProps> = (args) => <Loading {...args} />;
+
+export const Default = Template.bind({});
+Default.args = {
+  loading: true,
+  titlePosition: 'right',
+};
+```
+
+### 自定义故事
+
+只要返回 `Story` 类型值即可，如果为 `Story` 设置了 `Props` 类型，在 `Controls` 面板即可控制这些 `Props`。
+
+示例：
+
+```typescript
+interface DelayProps {
+  delay: number;
+}
+
+const DelayTemplate: Story<DelayProps> = (args) => {
+  const { delay } = args;
+  const [loading, setLoading] = React.useState(true);
+  return (
+    <>
+      <Loading titlePosition="right" loading={loading} delay={delay}>
+        {defaultTabs}
+      </Loading>
+      <br />
+      <Button onClick={() => setLoading(!loading)}>click me</Button>
+    </>
+  );
+};
+export const Delay = DelayTemplate.bind({});
+Delay.args = {
+  delay: 1000,
+};
+```
