@@ -127,6 +127,43 @@ Delay.args = {
 };
 ```
 
+### 组件设计稿
+
+为了方便开发效果和设计对比，集成了 `storybook-addon-designs` 插件，可以在 Storybook 网站上直接预览设计稿。
+
+集成方式如下：
+```typescript
+import { withDesign } from 'storybook-addon-designs';
+
+export default {
+  title: 'Basic Components/Loading',
+  component: Loading,
+  decorators: [withDesign],
+  parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/file/kP3A6S2fLUGVVMBgDuUx0f/GrowingIO-Design-Components?node-id=889%3A1142',
+      allowFullscreen: true,
+    },
+    docs: {
+      page: Docs,
+    },
+  },
+} as Meta;
+```
+
+如果某个 Story 有单独的样式，它的设计稿也可以单独设置：
+
+```typescript
+Indicator.story = {
+  parameters: {
+    design: {
+      url: 'https://www.figma.com/file/kP3A6S2fLUGVVMBgDuUx0f/GrowingIO-Design-Components?node-id=889%3A1159',
+    },
+  },
+};
+```
+
 ## 参考
 
 [docs(loading): add stories and document for loading component](https://github.com/growingio/gio-design/pull/681)
